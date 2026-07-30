@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: golfclub
+      MYSQL_USER: golfuser
+      MYSQL_PASSWORD: golfpass
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - golfclub-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/golfclub?serverTimezone=UTC
+      DB_USERNAME: golfuser
+      DB_PASSWORD: golfpass
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  golfclub-data:
