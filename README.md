@@ -249,4 +249,4 @@ only contains `.env.example` with placeholder values.
 
 ## Author
 
-Andrii Andriichuk — Keyin College Software Development.
+Andrii Andriichuk.
